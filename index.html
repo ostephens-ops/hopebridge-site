@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HopeBridge — Adopt a Child</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#163A2B;
+  --pine-2:#0F2C20;
+  --canopy:#2F7150;
+  --leaf:#4E9E6E;
+  --sun:#E9A23B;
+  --sun-deep:#D98A29;
+  --sage:#DCE7D5;
+  --sage-2:#EAF1E4;
+  --paper:#F8FAF5;
+  --card:#FFFFFF;
+  --ink:#1B271F;
+  --ink-soft:#5C6D5E;
+  --clay:#C56B47;
+  --line:#E2E9DC;
+  --line-dk:#2C4E3D;
+  --shadow:0 18px 40px -22px rgba(16,44,32,.45);
+  --shadow-sm:0 8px 22px -14px rgba(16,44,32,.4);
+  --r:20px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Mulish",system-ui,-apple-system,sans-serif;
+  background:var(--paper);color:var(--ink);
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.08;font-weight:600;color:var(--pine)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-family:"Mulish";font-weight:800;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--sun-deep);
+}
+.eyebrow.on-dark{color:var(--sun)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:"Mulish";font-weight:800;font-size:15px;
+  padding:14px 26px;border-radius:100px;border:2px solid transparent;
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--sun);color:var(--pine);box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--sun-deep);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--pine);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--canopy);color:var(--canopy)}
+.btn-ghost.on-dark{color:#fff;border-color:rgba(255,255,255,.32)}
+.btn-ghost.on-dark:hover{border-color:var(--sun);color:var(--sun)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(248,250,245,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Fraunces";font-weight:600;font-size:23px;color:var(--pine)}
+.brand .mark{flex:0 0 auto}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-weight:600;font-size:15px;color:var(--ink-soft);transition:color .15s}
+.nav-links a:hover{color:var(--pine)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--pine);margin:5px 0;transition:.2s}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--pine);color:#EAF3EC;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100dvh - 74px)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 82% 12%,rgba(233,162,59,.16),transparent 42%),
+  radial-gradient(circle at 8% 88%,rgba(79,158,110,.20),transparent 46%);}
+.hero-main{position:relative;flex:1;display:flex;align-items:center}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:40px 0;width:100%}
+.hero-copy{max-width:560px}
+.hero h1{color:#fff;font-size:clamp(34px,4.2vw,54px);letter-spacing:-.01em;margin:16px 0 0}
+.hero h1 .accent{color:var(--sun);font-style:italic;font-weight:500}
+.hero .lede{font-size:18px;color:#C4D6C9;margin:20px 0 28px;max-width:500px}
+.hero .lede b{color:#fff;font-weight:700}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* chips (shared with child grid) */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  letter-spacing:.03em;text-transform:uppercase;padding:6px 11px;border-radius:100px;}
+.chip.need{background:#FBE5CB;color:#9A6410}
+.chip.part{background:#DDEBDD;color:#256143}
+.chip.full{background:#E6E9E4;color:#5C6D5E}
+
+/* portraits + funding bars (shared with child grid) */
+.portrait{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/4.4}
+.portrait .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.portrait .ph .initial{font-family:"Fraunces";font-weight:600;font-size:118px;color:rgba(255,255,255,.34)}
+.portrait .chip{position:absolute;top:13px;left:13px;z-index:2}
+.fund{margin-bottom:15px}
+.fund .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:7px}
+.fund .row .pct{color:var(--canopy)}
+.track{height:8px;border-radius:100px;background:var(--sage);overflow:hidden}
+.track > i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,var(--sun),var(--sun-deep))}
+
+/* ---------- floating avatar cluster ---------- */
+.cluster{position:relative;height:min(60vh,520px);width:100%}
+.av{position:absolute;display:block;text-decoration:none;
+  animation:float var(--dur,6s) ease-in-out infinite;animation-delay:var(--d,0s);will-change:transform}
+.av:hover,.av:focus-visible{animation-play-state:paused;z-index:20;outline:none}
+.bubble{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;
+  box-shadow:0 16px 32px -12px rgba(0,0,0,.55);border:3px solid rgba(255,255,255,.15);
+  transition:transform .22s ease,border-color .22s ease}
+.av:hover .bubble,.av:focus-visible .bubble{transform:scale(1.09);border-color:var(--sun)}
+.bubble .ini{font-family:"Fraunces";font-weight:600;color:rgba(255,255,255,.92)}
+.av-lg{width:130px;height:130px}.av-lg .ini{font-size:50px}
+.av-md{width:98px;height:98px}.av-md .ini{font-size:40px}
+.av-sm{width:74px;height:74px}.av-sm .ini{font-size:30px}
+.tip{position:absolute;left:50%;bottom:calc(100% + 13px);transform:translateX(-50%) translateY(6px);
+  background:#fff;color:var(--ink);border-radius:12px;padding:9px 15px;min-width:140px;text-align:center;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease;
+  pointer-events:none;z-index:30}
+.tip b{display:block;font-family:"Fraunces";font-size:15px;color:var(--pine);font-weight:600}
+.tip small{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:7px solid transparent;border-top-color:#fff}
+.av:hover .tip,.av:focus-visible .tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.cluster-hint{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:12.5px;color:#9DB6A3;font-weight:600}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ---------- impact ticker ---------- */
+.ticker{position:relative;flex:0 0 auto;background:var(--pine-2);border-top:1px solid var(--line-dk);overflow:hidden}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--pine-2),transparent)}
+.ticker::after{right:0;background:linear-gradient(270deg,var(--pine-2),transparent)}
+.ticker-track{display:flex;align-items:center;width:max-content;animation:marq 36s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ti{display:inline-flex;align-items:center;gap:11px;padding:19px 26px;white-space:nowrap}
+.ti b{font-family:"Fraunces";font-size:21px;color:var(--sun);font-weight:600;line-height:1}
+.ti em{font-size:14px;color:#C4D6C9;font-weight:600;font-style:normal}
+.ti-dot{width:6px;height:6px;border-radius:50%;background:var(--leaf);opacity:.55;flex:0 0 auto}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- generic section ---------- */
+section{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(28px,3.4vw,42px);margin-top:12px;letter-spacing:-.01em}
+.sec-head p{font-size:17px;color:var(--ink-soft);margin-top:16px}
+
+/* ---------- how it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;position:relative}
+.step .no{font-family:"Fraunces";font-size:15px;font-weight:700;color:var(--sun-deep);letter-spacing:.05em}
+.step .ic{width:52px;height:52px;border-radius:14px;background:var(--sage-2);display:flex;align-items:center;justify-content:center;margin:14px 0 18px}
+.step h3{font-size:22px;margin-bottom:10px}
+.step p{font-size:15px;color:var(--ink-soft)}
+
+/* ---------- meet children ---------- */
+.children{background:var(--sage-2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters .f{font-family:"Mulish";font-weight:700;font-size:13.5px;padding:9px 17px;border-radius:100px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;transition:.15s}
+.filters .f.active,.filters .f:hover{background:var(--pine);border-color:var(--pine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.kid{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column}
+.kid:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.kid .portrait{border-radius:0;aspect-ratio:4/3.5}
+.kid .portrait .initial{font-size:96px}
+.kid-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.kid-body .nm{font-family:"Fraunces";font-size:21px;font-weight:600;color:var(--pine)}
+.kid-body .meta{font-size:13.5px;font-weight:700;color:var(--ink-soft);margin:3px 0 12px}
+.kid-body .dream{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;flex:1}
+.kid-body .dream b{color:var(--ink);font-weight:700}
+.kid .fund{margin-bottom:16px}
+.kid-body .btn{width:100%;justify-content:center}
+.children .more{text-align:center;margin-top:44px}
+.consent-note{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-top:20px;font-style:italic}
+
+/* ---------- covers / transparency ---------- */
+.covers-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.covers-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.cov{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cov .ic{width:38px;height:38px;border-radius:10px;background:var(--sage-2);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.cov span{font-weight:700;font-size:14.5px}
+.price-card{background:var(--pine);color:#EAF3EC;border-radius:26px;padding:38px 36px;position:relative;overflow:hidden}
+.price-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(233,162,59,.22),transparent 70%)}
+.price-card .eyebrow{margin-bottom:18px}
+.price-card .amt{font-family:"Fraunces";font-size:58px;font-weight:600;color:#fff;line-height:1}
+.price-card .amt small{font-size:20px;color:#B7CCBC;font-weight:500;font-family:"Mulish"}
+.price-card .sub{color:#C4D6C9;font-size:15px;margin:10px 0 26px}
+.price-card .sub b{color:var(--sun);font-weight:800}
+.allot{border-top:1px solid var(--line-dk);padding-top:22px}
+.allot .arow{display:flex;align-items:center;gap:12px;margin-bottom:13px;font-size:14px}
+.allot .arow .bar{flex:1;height:7px;border-radius:100px;background:rgba(255,255,255,.12);overflow:hidden}
+.allot .arow .bar>i{display:block;height:100%;background:var(--leaf);border-radius:100px}
+.allot .arow .lb{width:130px;color:#D8E6D9;font-weight:600}
+.allot .arow .vv{width:42px;text-align:right;color:#fff;font-weight:800;font-size:13px}
+.transparency-tag{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;font-weight:700;color:var(--sun)}
+
+/* ---------- engagement ---------- */
+.engage{background:var(--pine-2);color:#EAF3EC}
+.engage .sec-head h2{color:#fff}
+.engage .sec-head p{color:#B7CCBC}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px}
+.tl{background:rgba(255,255,255,.045);border:1px solid var(--line-dk);border-radius:18px;padding:26px 22px}
+.tl .ic{width:46px;height:46px;border-radius:12px;background:rgba(233,162,59,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.tl h4{color:#fff;font-size:19px;margin-bottom:8px}
+.tl p{font-size:14px;color:#AFC6B4}
+
+/* ---------- testimonial ---------- */
+.quote-wrap{background:var(--sage-2)}
+.quote{max-width:820px;margin:0 auto;text-align:center}
+.quote .mark{font-family:"Fraunces";font-size:80px;color:var(--sun);line-height:.6;height:44px}
+.quote blockquote{font-family:"Fraunces";font-size:clamp(22px,2.8vw,30px);font-weight:500;color:var(--pine);font-style:italic;margin:10px 0 26px}
+.quote .who2{font-weight:800;font-size:15px}
+.quote .who2 span{color:var(--ink-soft);font-weight:600}
+
+/* ---------- final cta ---------- */
+.final{background:linear-gradient(135deg,var(--pine),var(--canopy));color:#fff;text-align:center}
+.final h2{color:#fff;font-size:clamp(30px,3.8vw,46px);max-width:720px;margin:0 auto 18px}
+.final p{color:#CFE0D4;font-size:18px;max-width:560px;margin:0 auto 32px}
+.final .btn-primary{font-size:16px;padding:16px 34px}
+
+/* ---------- footer ---------- */
+footer{background:var(--pine-2);color:#A9C0AE;padding:64px 0 34px}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line-dk)}
+.foot-brand .brand{color:#fff;margin-bottom:14px}
+.foot-brand p{font-size:14px;max-width:280px}
+.foot-col h5{color:#fff;font-family:"Mulish";font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.foot-col a{display:block;font-size:14.5px;margin-bottom:11px;color:#A9C0AE;transition:color .15s}
+.foot-col a:hover{color:var(--sun)}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:26px;font-size:13px}
+.foot-bot .badges{display:flex;gap:16px;flex-wrap:wrap}
+.foot-bot .badges span{display:inline-flex;align-items:center;gap:7px;color:#C4D6C9;font-weight:600}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:940px){
+  .hero{min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:8px;padding:48px 0 40px}
+  .cluster{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:14px}
+  .av{position:static !important;animation:none !important}
+  .cluster-hint{position:static;order:-1;margin:0 0 6px;width:100%}
+  .covers-grid{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav-links{display:none}
+  .nav-cta .btn-ghost{display:none}
+  .menu-btn{display:block}
+  .grid{grid-template-columns:1fr}
+  .covers-list{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  section{padding:62px 0}
+  .av-lg{width:96px;height:96px}.av-lg .ini{font-size:38px}
+  .av-md{width:82px;height:82px}.av-md .ini{font-size:32px}
+  .av-sm{width:66px;height:66px}.av-sm .ini{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover,.kid:hover{transform:none}
+  .av{animation:none !important}
+  .ticker-track{animation:none !important}
+}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">
+      <svg class="mark" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M2 21c4-9 9-13 13-13s9 4 13 13" stroke="#E9A23B" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="15" cy="8" r="3.4" fill="#2F7150"/>
+      </svg>
+      HopeBridge
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#children">Meet the children</a>
+      <a href="#covers">Your sponsorship</a>
+      <a href="#engage">Stay connected</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#children">Adopt a child</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-main">
+    <div class="wrap hero-inner">
+      <div class="hero-copy reveal">
+        <span class="eyebrow on-dark">Adopt a child · Education sponsorship</span>
+        <h1>Meet the child whose future <span class="accent">you'll help write.</span></h1>
+        <p class="lede">Adopt a Child pairs you with one student in Nigeria and covers everything it takes to keep them in school — <b>fees, books, uniform, meals and mentorship</b> — for about $13 a month.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#children">Choose your child →</a>
+          <a class="btn btn-ghost on-dark" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <!-- floating avatar cluster -->
+      <div class="cluster reveal" aria-label="Children waiting for a sponsor">
+        <a class="av av-lg" href="profile.html?child=amina" style="top:2%;left:31%;--dur:6s;--d:0s" aria-label="Meet Amina, 12 — wants to be a nurse">
+          <span class="bubble" style="background:linear-gradient(140deg,#2F7150,#E9A23B)"><span class="ini">A</span></span>
+          <span class="tip"><b>Amina, 12</b><small>Wants to be a nurse</small></span>
+        </a>
+        <a class="av av-md" href="profile.html?child=emeka" style="top:11%;left:63%;--dur:7s;--d:.7s" aria-label="Meet Emeka, 10 — future engineer">
+          <span class="bubble" style="background:linear-gradient(140deg,#4E9E6E,#163A2B)"><span class="ini">E</span></span>
+          <span class="tip"><b>Emeka, 10</b><small>Future engineer</small></span>
+        </a>
+        <a class="av av-lg" href="profile.html?child=chidi" style="top:45%;left:11%;--dur:6.6s;--d:.3s" aria-label="Meet Chidi, 13 — dreams of flying planes">
+          <span class="bubble" style="background:linear-gradient(140deg,#E9A23B,#2F7150)"><span class="ini">C</span></span>
+          <span class="tip"><b>Chidi, 13</b><small>Dreams of flying planes</small></span>
+        </a>
+        <a class="av av-md" href="profile.html?child=halima" style="top:41%;left:50%;--dur:7.5s;--d:1.1s" aria-label="Meet Halima, 9 — wants to teach">
+          <span class="bubble" style="background:linear-gradient(140deg,#2F7150,#C56B47)"><span class="ini">H</span></span>
+          <span class="tip"><b>Halima, 9</b><small>Wants to teach</small></span>
+        </a>
+        <a class="av av-md" href="profile.html?child=tunde" style="top:67%;left:63%;--dur:6.2s;--d:.5s" aria-label="Meet Tunde, 13 — loves science and football">
+          <span class="bubble" style="background:linear-gradient(140deg,#163A2B,#4E9E6E)"><span class="ini">T</span></span>
+          <span class="tip"><b>Tunde, 13</b><small>Science &amp; football</small></span>
+        </a>
+        <a class="av av-sm" href="profile.html?child=ngozi" style="top:25%;left:5%;--dur:8s;--d:.2s" aria-label="Meet Ngozi, 11 — a born storyteller">
+          <span class="bubble" style="background:linear-gradient(140deg,#C56B47,#2F7150)"><span class="ini">N</span></span>
+          <span class="tip"><b>Ngozi, 11</b><small>A born storyteller</small></span>
+        </a>
+        <a class="av av-sm" href="profile.html?child=ibrahim" style="top:72%;left:32%;--dur:6.8s;--d:1.4s" aria-label="Meet Ibrahim, 8 — always drawing">
+          <span class="bubble" style="background:linear-gradient(140deg,#4E9E6E,#E9A23B)"><span class="ini">I</span></span>
+          <span class="tip"><b>Ibrahim, 8</b><small>Always drawing</small></span>
+        </a>
+        <a class="av av-sm" href="profile.html?child=blessing" style="top:5%;left:74%;--dur:7.2s;--d:.6s" aria-label="Meet Blessing, 10 — wants to be a doctor">
+          <span class="bubble" style="background:linear-gradient(140deg,#2F7150,#4E9E6E)"><span class="ini">B</span></span>
+          <span class="tip"><b>Blessing, 10</b><small>Wants to be a doctor</small></span>
+        </a>
+        <span class="cluster-hint">Hover to meet them · tap to open a profile</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- impact ticker -->
+  <div class="ticker" aria-label="Our impact so far">
+    <div class="ticker-track">
+      <div class="ti"><b>240</b><em>children in school</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>94%</b><em>stay enrolled</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>100%</b><em>of fees reach the school</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>12</b><em>partner schools</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>3</b><em>states across Nigeria</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>$150</b><em>educates a child for a year</em></div><span class="ti-dot"></span>
+      <!-- duplicate set for seamless loop -->
+      <div class="ti"><b>240</b><em>children in school</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>94%</b><em>stay enrolled</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>100%</b><em>of fees reach the school</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>12</b><em>partner schools</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>3</b><em>states across Nigeria</em></div><span class="ti-dot"></span>
+      <div class="ti"><b>$150</b><em>educates a child for a year</em></div><span class="ti-dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps from stranger to sponsor</h2>
+      <p>No paperwork, no confusion. You choose the child, we handle the rest — and keep you close to their journey.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="no">01</div>
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#2F7150" stroke-width="1.8"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" stroke="#2F7150" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Choose a child</h3>
+        <p>Browse verified profiles and pick the child whose story speaks to you — by age, region, or where the need is greatest.</p>
+      </div>
+      <div class="step reveal">
+        <div class="no">02</div>
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5v14" stroke="#2F7150" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="5" stroke="#2F7150" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Set up your sponsorship</h3>
+        <p>Pick monthly or yearly giving, add your details, and you're done in under two minutes. Pause or adjust anytime.</p>
+      </div>
+      <div class="step reveal">
+        <div class="no">03</div>
+        <div class="ic">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z" stroke="#2F7150" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Follow their journey</h3>
+        <p>Get report cards, photos, and letters from your child through the year. Watch the future you funded take shape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEET THE CHILDREN ============ -->
+<section id="children" class="children">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Meet the children</span>
+      <h2>Every profile is a real child waiting for a chance</h2>
+      <p>Each is verified by our field team and their school. Choose someone to walk alongside this academic year.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter children">
+      <button class="f active">All children</button>
+      <button class="f">Needs a sponsor</button>
+      <button class="f">Girls</button>
+      <button class="f">Boys</button>
+      <button class="f">Primary</button>
+      <button class="f">Secondary</button>
+    </div>
+    <div class="grid">
+      <!-- kid 1 -->
+      <article class="kid reveal">
+        <div class="portrait">
+          <div class="ph" style="background:linear-gradient(140deg,#4E9E6E,#163A2B)"><span class="initial">E</span></div>
+          <span class="chip need">Needs a sponsor</span>
+        </div>
+        <div class="kid-body">
+          <div class="nm">Emeka, 10</div>
+          <div class="meta">Enugu · Primary 5</div>
+          <p class="dream">Top of his class in <b>maths</b>. Wants to build bridges as an engineer one day.</p>
+          <div class="fund"><div class="row"><span>Funded this year</span><span class="pct">0%</span></div><div class="track"><i style="width:3%"></i></div></div>
+          <a class="btn btn-primary btn-sm" href="profile.html?child=emeka">Meet Emeka</a>
+        </div>
+      </article>
+      <!-- kid 2 -->
+      <article class="kid reveal">
+        <div class="portrait">
+          <div class="ph" style="background:linear-gradient(140deg,#E9A23B,#2F7150)"><span class="initial">H</span></div>
+          <span class="chip need">Needs a sponsor</span>
+        </div>
+        <div class="kid-body">
+          <div class="nm">Halima, 9</div>
+          <div class="meta">Sokoto · Primary 4</div>
+          <p class="dream">Walks 4km to school each day. Dreams of becoming a <b>teacher</b> in her village.</p>
+          <div class="fund"><div class="row"><span>Funded this year</span><span class="pct">0%</span></div><div class="track"><i style="width:3%"></i></div></div>
+          <a class="btn btn-primary btn-sm" href="profile.html?child=halima">Meet Halima</a>
+        </div>
+      </article>
+      <!-- kid 3 -->
+      <article class="kid reveal">
+        <div class="portrait">
+          <div class="ph" style="background:linear-gradient(140deg,#2F7150,#C56B47)"><span class="initial">N</span></div>
+          <span class="chip part">Partially funded</span>
+        </div>
+        <div class="kid-body">
+          <div class="nm">Ngozi, 11</div>
+          <div class="meta">Anambra · Primary 6</div>
+          <p class="dream">A natural storyteller who reads to the younger pupils. Wants to be a <b>writer</b>.</p>
+          <div class="fund"><div class="row"><span>Funded this year</span><span class="pct" style="color:var(--canopy)">45%</span></div><div class="track"><i style="width:45%"></i></div></div>
+          <a class="btn btn-primary btn-sm" href="profile.html?child=ngozi">Meet Ngozi</a>
+        </div>
+      </article>
+    </div>
+    <p class="consent-note">Portraits are placeholders. Real photos are published only with written family consent and our child-safeguarding review.</p>
+    <div class="more">
+      <a class="btn btn-ghost" href="#">Browse all 60+ children →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT SPONSORSHIP COVERS ============ -->
+<section id="covers">
+  <div class="wrap covers-grid">
+    <div class="reveal">
+      <span class="eyebrow">Your sponsorship</span>
+      <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:12px;letter-spacing:-.01em">One gift covers the whole school year</h2>
+      <p style="color:var(--ink-soft);font-size:17px;margin-top:16px;max-width:440px">Not a fragment of a program — the full, real cost of keeping one child learning. Here's exactly what your monthly gift pays for:</p>
+      <div class="covers-list">
+        <div class="cov"><div class="ic">🎓</div><span>Tuition &amp; exam fees</span></div>
+        <div class="cov"><div class="ic">📚</div><span>Textbooks &amp; materials</span></div>
+        <div class="cov"><div class="ic">👕</div><span>Uniform &amp; shoes</span></div>
+        <div class="cov"><div class="ic">🍚</div><span>Daily school meal</span></div>
+        <div class="cov"><div class="ic">🚌</div><span>Safe transport</span></div>
+        <div class="cov"><div class="ic">🧭</div><span>Mentorship &amp; tutoring</span></div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <span class="eyebrow on-dark">The commitment</span>
+      <div class="amt">$13<small> / month</small></div>
+      <p class="sub">or <b>$150 a year</b> — the full cost of one child's education</p>
+      <div class="allot">
+        <div class="arow"><span class="lb">School &amp; exam fees</span><span class="bar"><i style="width:60%"></i></span><span class="vv">30%</span></div>
+        <div class="arow"><span class="lb">Books &amp; uniform</span><span class="bar"><i style="width:100%"></i></span><span class="vv">50%</span></div>
+        <div class="arow"><span class="lb">Meals &amp; transport</span><span class="bar"><i style="width:30%"></i></span><span class="vv">10%</span></div>
+        <div class="arow"><span class="lb">Delivery &amp; reporting</span><span class="bar"><i style="width:30%"></i></span><span class="vv">10%</span></div>
+      </div>
+      <span class="transparency-tag">🔒 Every gift is tracked from your card to the classroom</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT ============ -->
+<section id="engage" class="engage">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow on-dark">Stay connected</span>
+      <h2>More than a payment — a relationship</h2>
+      <p>Sponsorship doesn't end at checkout. Across the year, your child stays in touch — and you see exactly where your support goes.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="ic">📨</div>
+        <h4>A welcome letter</h4>
+        <p>Within weeks, a first note and photo from the child you've chosen to walk with.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="ic">📊</div>
+        <h4>Termly report cards</h4>
+        <p>See real grades, attendance, and teacher notes every term — straight from the school.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="ic">✍️</div>
+        <h4>Letters &amp; drawings</h4>
+        <p>Exchange messages through the year. Many sponsors say this becomes the best part.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="ic">🌱</div>
+        <h4>Milestone moments</h4>
+        <p>Get an alert when your child passes an exam, moves up a grade, or reaches a goal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="quote-wrap">
+  <div class="wrap">
+    <div class="quote reveal">
+      <div class="mark">“</div>
+      <blockquote>I started sponsoring Blessing three years ago. Last month she sent me her JSS results — first in her class. I didn't just fund a year of school. I gained family.</blockquote>
+      <div class="who2">Adaeze O. <span>· Sponsor since 2022, London</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">A child is ready to meet you.</h2>
+    <p class="reveal">Sixty-plus students are waiting for someone to believe in them this September. It takes two minutes and about $13 a month.</p>
+    <a class="btn btn-primary reveal" href="#children">Choose your child →</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2 21c4-9 9-13 13-13s9 4 13 13" stroke="#E9A23B" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="8" r="3.4" fill="#4E9E6E"/></svg>
+          HopeBridge
+        </a>
+        <p>Bridging opportunity through education. We keep Nigeria's most vulnerable children in school — one sponsorship at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Sponsor</h5>
+        <a href="#children">Meet the children</a>
+        <a href="#how">How it works</a>
+        <a href="#covers">What it covers</a>
+        <a href="#">Gift a sponsorship</a>
+      </div>
+      <div class="foot-col">
+        <h5>About</h5>
+        <a href="#">Our story</a>
+        <a href="#">Where we work</a>
+        <a href="#">Impact &amp; reports</a>
+        <a href="#">Safeguarding policy</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="#">hello@hopebridge.org</a>
+        <a href="#">+234 000 000 0000</a>
+        <a href="#">Lagos, Nigeria</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2025 HopeBridge Education Foundation. Registered NGO.</span>
+      <div class="badges">
+        <span>🔒 Secure payments</span>
+        <span>✅ Financials published yearly</span>
+        <span>🛡️ Child-safe verified</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// mobile menu (visual toggle for prototype)
+document.getElementById('menuBtn').addEventListener('click',function(){
+  var l=document.querySelector('.nav-links');
+  if(getComputedStyle(l).display==='none'){
+    l.style.display='flex';l.style.position='absolute';l.style.top='74px';l.style.left='0';l.style.right='0';
+    l.style.flexDirection='column';l.style.background='var(--paper)';l.style.padding='18px 28px';
+    l.style.borderBottom='1px solid var(--line)';l.style.gap='16px';
+  }else{l.style.display='none';}
+});
+
+// filter chips (visual active state)
+document.querySelectorAll('.filters .f').forEach(function(f){
+  f.addEventListener('click',function(){
+    document.querySelectorAll('.filters .f').forEach(x=>x.classList.remove('active'));
+    f.classList.add('active');
+  });
+});
+
+// scroll reveal
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+</script>
+</body>
+</html>

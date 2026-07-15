@@ -1,0 +1,108 @@
+{
+  "name": "HopeBridge Education Foundation",
+  "description": "Design system for HopeBridge — an NGO child-education sponsorship platform. Warm, human, trustworthy, premium. Education and growth, not corporate charity.",
+  "version": "1.0.0",
+  "brand": {
+    "voice": "Warm, dignified, hopeful, plain-spoken. Human over institutional. Never saccharine or pitying.",
+    "principles": [
+      "Lead with a specific child, not an abstract cause.",
+      "Gold is the call-to-action colour; green is the ground.",
+      "Radical cost transparency builds trust.",
+      "Dignity first: children are shown with respect, never as objects of pity."
+    ]
+  },
+  "color": {
+    "primary": {
+      "pine":     { "value": "#163A2B", "role": "Dominant dark green. Hero backgrounds, footer, headings." },
+      "pine-2":   { "value": "#0F2C20", "role": "Deepest green. Ticker band, darkest sections." },
+      "canopy":   { "value": "#2F7150", "role": "Mid green. Secondary accents, funded-state text." },
+      "leaf":     { "value": "#4E9E6E", "role": "Bright green. Small highlights, progress on dark." }
+    },
+    "accent": {
+      "sun":      { "value": "#E9A23B", "role": "Primary accent + all CTAs. Warmth, hope." },
+      "sun-deep": { "value": "#D98A29", "role": "CTA hover / gradient end." },
+      "clay":     { "value": "#C56B47", "role": "Rare warm human accent. Use sparingly." }
+    },
+    "neutral": {
+      "paper":    { "value": "#F8FAF5", "role": "Page background. Green-tinted white (not cream)." },
+      "card":     { "value": "#FFFFFF", "role": "Card surfaces." },
+      "sage":     { "value": "#DCE7D5", "role": "Progress track / soft fills." },
+      "sage-2":   { "value": "#EAF1E4", "role": "Section tints, fact chips." },
+      "ink":      { "value": "#1B271F", "role": "Primary text." },
+      "ink-soft": { "value": "#5C6D5E", "role": "Secondary / muted text." },
+      "line":     { "value": "#E2E9DC", "role": "Borders on light surfaces." },
+      "line-dk":  { "value": "#2C4E3D", "role": "Borders / dividers on dark surfaces." }
+    },
+    "status": {
+      "needs-sponsor": { "bg": "#FBE5CB", "fg": "#9A6410", "label": "Needs a sponsor" },
+      "partial":       { "bg": "#DDEBDD", "fg": "#256143", "label": "Partially funded" },
+      "sponsored":     { "bg": "#E6E9E4", "fg": "#5C6D5E", "label": "Fully sponsored" }
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Fraunces",
+      "fallback": "Georgia, serif",
+      "weights": [400, 500, 600, 700],
+      "usage": "All headings (h1–h4), big numbers, pull-quotes. Soft humanist serif — warm, editorial, premium.",
+      "notes": "Accent phrases in hero use italic weight 500 in --sun."
+    },
+    "body": {
+      "family": "Mulish",
+      "fallback": "system-ui, -apple-system, sans-serif",
+      "weights": [400, 500, 600, 700, 800],
+      "usage": "Body copy, UI, labels, buttons."
+    },
+    "eyebrow": {
+      "family": "Mulish",
+      "weight": 800,
+      "size": "12px",
+      "transform": "uppercase",
+      "letterSpacing": "0.16em",
+      "color": "sun-deep (on light) / sun (on dark)"
+    },
+    "scale": {
+      "h1": "clamp(34px, 4.4vw, 54px)",
+      "h2": "clamp(26px, 3.2vw, 42px)",
+      "h3": "22px",
+      "lead": "17-19px",
+      "body": "15-16.5px",
+      "small": "13-14px"
+    }
+  },
+  "shape": {
+    "radius": { "button": "100px", "card": "20px", "card-lg": "24px", "chip": "100px", "fact": "14px" },
+    "shadow": {
+      "sm": "0 8px 22px -14px rgba(16,44,32,.4)",
+      "md": "0 18px 40px -22px rgba(16,44,32,.45)"
+    },
+    "container": { "maxWidth": "1180px", "gutter": "28px" }
+  },
+  "components": {
+    "button": {
+      "primary": "background: sun; color: pine; weight 800; radius 100px; hover -> sun-deep + lift 2px",
+      "ghost": "transparent; 2px line border; hover -> canopy",
+      "ghost-on-dark": "transparent; white text; border rgba(255,255,255,.32); hover -> sun"
+    },
+    "chip": "pill, 11.5px/800, uppercase; three status variants (needs-sponsor, partial, sponsored)",
+    "child-card": "portrait tile (gradient + initial placeholder) + name/age + location/grade + one-line dream + funding progress bar + primary button",
+    "portrait-placeholder": "Diagonal gradient (two brand greens/gold) with a large Fraunces initial at ~40% opacity. Stands in for a real, consent-cleared photo.",
+    "progress-bar": "8-9px track in --sage; fill is gradient sun -> sun-deep",
+    "avatar-cluster": "constellation of circular gradient avatars, gentle float, hover tooltip (name + one-line), click -> profile",
+    "impact-ticker": "continuous horizontal marquee band (pine-2) with gold numbers + light labels; pauses on hover",
+    "price-card": "dark pine card; $13/mo or $150/yr; allocation bars; transparency line"
+  },
+  "motion": {
+    "reveal": "fade + 22px rise on scroll into view",
+    "float": "avatars bob -12px over 6-8s, staggered",
+    "ticker": "linear marquee ~34-36s, infinite",
+    "reducedMotion": "All animation disabled under prefers-reduced-motion."
+  },
+  "imagery": {
+    "policy": "Real child photos only with written family consent + safeguarding review. Until then, gradient-initial placeholders. Never depict children in a way that undermines dignity."
+  },
+  "pages": {
+    "index.html": "Homepage: dark hero (message + floating avatar cluster + impact ticker, all above the fold), how-it-works (3 steps), children preview grid with filters, sponsorship/covers + transparency, engagement, testimonial, final CTA, footer.",
+    "profile.html": "Data-driven child profile. Reads ?child=<id>; populates from an embedded dataset of 8 children. Sections: hero (portrait, facts, funding), story, about grid, what-sponsorship-covers, first-year engagement, other children, final CTA."
+  }
+}

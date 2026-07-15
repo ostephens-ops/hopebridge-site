@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HopeBridge — Child profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#163A2B;--pine-2:#0F2C20;--canopy:#2F7150;--leaf:#4E9E6E;
+  --sun:#E9A23B;--sun-deep:#D98A29;--sage:#DCE7D5;--sage-2:#EAF1E4;
+  --paper:#F8FAF5;--card:#FFFFFF;--ink:#1B271F;--ink-soft:#5C6D5E;
+  --clay:#C56B47;--line:#E2E9DC;--line-dk:#2C4E3D;
+  --shadow:0 18px 40px -22px rgba(16,44,32,.45);--shadow-sm:0 8px 22px -14px rgba(16,44,32,.4);
+  --r:20px;--maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Mulish",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.1;font-weight:600;color:var(--pine)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:"Mulish";font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun-deep)}
+.eyebrow.on-dark{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:"Mulish";font-weight:800;font-size:15px;padding:14px 26px;border-radius:100px;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap}
+.btn-primary{background:var(--sun);color:var(--pine);box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--sun-deep);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--pine);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--canopy);color:var(--canopy)}
+.btn-ghost.on-dark{color:#fff;border-color:rgba(255,255,255,.32)}
+.btn-ghost.on-dark:hover{border-color:var(--sun);color:var(--sun)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:6px 12px;border-radius:100px}
+.chip.need{background:#FBE5CB;color:#9A6410}
+.chip.part{background:#DDEBDD;color:#256143}
+.chip.full{background:#E6E9E4;color:#5C6D5E}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(248,250,245,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Fraunces";font-weight:600;font-size:23px;color:var(--pine)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-weight:600;font-size:15px;color:var(--ink-soft);transition:color .15s}
+.nav-links a:hover{color:var(--pine)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+
+/* back bar */
+.backbar{padding:22px 0 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+.back:hover{color:var(--pine)}
+
+/* profile hero */
+.phero{padding:26px 0 60px}
+.phero-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
+.portrait-lg{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:var(--shadow)}
+.portrait-lg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.portrait-lg .ini{font-family:"Fraunces";font-weight:600;font-size:150px;color:rgba(255,255,255,.4)}
+.portrait-lg .chip{position:absolute;top:16px;left:16px}
+.portrait-lg .scrim{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(15,44,32,.55))}
+.fundbox{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fundbox .row{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:9px}
+.fundbox .row .pct{color:var(--canopy)}
+.track{height:9px;border-radius:100px;background:var(--sage);overflow:hidden}
+.track>i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,var(--sun),var(--sun-deep))}
+.fundbox .note{font-size:12.5px;color:var(--ink-soft);margin-top:11px}
+
+.phead .eyebrow{margin-bottom:12px}
+.phead h1{font-size:clamp(34px,4.4vw,52px);letter-spacing:-.01em}
+.phead .sub{font-size:17px;color:var(--ink-soft);font-weight:700;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.fact{background:var(--sage-2);border-radius:14px;padding:15px 16px}
+.fact .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--canopy)}
+.fact .v{font-family:"Fraunces";font-size:18px;font-weight:600;color:var(--pine);margin-top:3px;line-height:1.15}
+.phead .lead{font-size:16.5px;color:var(--ink-soft);margin-bottom:24px}
+.phero-cta{display:flex;gap:13px;flex-wrap:wrap}
+
+/* section */
+section.blk{padding:64px 0;border-top:1px solid var(--line)}
+.blk h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.01em;margin-bottom:8px}
+.blk .kicker{margin-bottom:14px}
+.story{max-width:760px}
+.story p{font-size:17px;color:#31402F;margin-top:18px}
+.pullquote{margin:30px 0 6px;padding:22px 26px;background:var(--sage-2);border-left:4px solid var(--sun);border-radius:0 14px 14px 0}
+.pullquote p{font-family:"Fraunces";font-style:italic;font-size:20px;color:var(--pine);margin:0}
+
+/* about grid */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.about .a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.about .a .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--canopy);margin-bottom:6px}
+.about .a .v{font-size:15.5px;font-weight:700;color:var(--ink)}
+
+/* covers */
+.covers{background:var(--sage-2);border-radius:24px;padding:40px;display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center;margin-top:26px}
+.covers-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cov{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.cov .ic{width:36px;height:36px;border-radius:9px;background:var(--sage-2);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cov span{font-weight:700;font-size:14px}
+.price-card{background:var(--pine);color:#EAF3EC;border-radius:22px;padding:34px 32px;position:relative;overflow:hidden}
+.price-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(233,162,59,.22),transparent 70%)}
+.price-card .amt{font-family:"Fraunces";font-size:52px;font-weight:600;color:#fff;line-height:1;margin-top:14px}
+.price-card .amt small{font-size:18px;color:#B7CCBC;font-weight:500;font-family:"Mulish"}
+.price-card .sub{color:#C4D6C9;font-size:14.5px;margin:9px 0 22px}
+.price-card .sub b{color:var(--sun);font-weight:800}
+.price-card .btn{width:100%;justify-content:center}
+.trust-line{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--sun)}
+
+/* receive timeline */
+.receive{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.rc .ic{width:44px;height:44px;border-radius:12px;background:var(--sage-2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.rc h4{font-size:17px;margin-bottom:6px}
+.rc p{font-size:13.5px;color:var(--ink-soft)}
+
+/* other children */
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px}
+.okid{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.okid:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.okid .op{position:relative;aspect-ratio:4/2.7;display:flex;align-items:center;justify-content:center}
+.okid .op .ini{font-family:"Fraunces";font-weight:600;font-size:64px;color:rgba(255,255,255,.4)}
+.okid .op .chip{position:absolute;top:12px;left:12px}
+.okid .ob{padding:16px 18px 20px}
+.okid .ob .nm{font-family:"Fraunces";font-size:19px;font-weight:600;color:var(--pine)}
+.okid .ob .mt{font-size:13px;font-weight:700;color:var(--ink-soft);margin:2px 0 8px}
+.okid .ob .dr{font-size:13.5px;color:var(--ink-soft)}
+
+/* final cta */
+.final{background:linear-gradient(135deg,var(--pine),var(--canopy));color:#fff;text-align:center;padding:72px 0}
+.final h2{color:#fff;font-size:clamp(28px,3.6vw,42px);max-width:640px;margin:0 auto 16px}
+.final p{color:#CFE0D4;font-size:17px;max-width:520px;margin:0 auto 28px}
+
+/* footer */
+footer{background:var(--pine-2);color:#A9C0AE;padding:54px 0 30px}
+.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:30px;border-bottom:1px solid var(--line-dk)}
+.foot-top .brand{color:#fff}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap}
+.foot-links a{font-size:14.5px;color:#A9C0AE}
+.foot-links a:hover{color:var(--sun)}
+.foot-bot{padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot-bot .badges{display:flex;gap:16px;flex-wrap:wrap}
+.foot-bot .badges span{color:#C4D6C9;font-weight:600}
+
+@media(max-width:940px){
+  .phero-grid{grid-template-columns:1fr;gap:30px}
+  .portrait-lg{max-width:360px;aspect-ratio:4/4}
+  .facts{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .covers{grid-template-columns:1fr;gap:28px;padding:30px}
+  .receive{grid-template-columns:1fr 1fr}
+  .others{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:680px){
+  .facts{grid-template-columns:1fr 1fr}
+  .covers-list{grid-template-columns:1fr}
+  .receive{grid-template-columns:1fr}
+  .nav-cta .btn-ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}.btn:hover,.okid:hover{transform:none}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2 21c4-9 9-13 13-13s9 4 13 13" stroke="#E9A23B" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="8" r="3.4" fill="#2F7150"/></svg>
+      HopeBridge
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#children">Meet the children</a>
+      <a href="index.html#covers">Your sponsorship</a>
+      <a href="index.html#engage">Stay connected</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#">Sign in</a>
+      <a class="btn btn-primary btn-sm" id="navSponsor" href="#sponsor">Sponsor this child</a>
+    </div>
+  </div>
+</header>
+
+<div class="backbar"><div class="wrap"><a class="back" href="index.html#children">← Back to all children</a></div></div>
+
+<!-- PROFILE HERO -->
+<section class="phero"><div class="wrap phero-grid">
+  <div>
+    <div class="portrait-lg">
+      <div class="ph" id="ph"><span class="ini" id="ini">E</span></div>
+      <span class="chip" id="statusChip">Needs a sponsor</span>
+      <div class="scrim"></div>
+    </div>
+    <div class="fundbox">
+      <div class="row"><span>Funded this year</span><span class="pct" id="fundPct">0%</span></div>
+      <div class="track"><i id="fundBar" style="width:3%"></i></div>
+      <p class="note" id="fundNote">Emeka still needs a sponsor for the 2025 school year.</p>
+    </div>
+  </div>
+
+  <div class="phead">
+    <span class="eyebrow" id="kicker">Meet the child</span>
+    <h1 id="pname">Emeka</h1>
+    <p class="sub" id="psub">10 years old · Enugu · Primary 5</p>
+    <div class="facts">
+      <div class="fact"><div class="k">Age</div><div class="v" id="fAge">10</div></div>
+      <div class="fact"><div class="k">Grade</div><div class="v" id="fGrade">Primary 5</div></div>
+      <div class="fact"><div class="k">Location</div><div class="v" id="fLoc">Enugu</div></div>
+      <div class="fact"><div class="k">Dream</div><div class="v" id="fDream">Engineer</div></div>
+    </div>
+    <p class="lead" id="lead">A quick introduction to this child and what your sponsorship makes possible.</p>
+    <div class="phero-cta">
+      <a class="btn btn-primary" id="sponsorBtn" href="#sponsor">Sponsor Emeka →</a>
+      <a class="btn btn-ghost" href="#story">Read his story</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- STORY -->
+<section class="blk" id="story"><div class="wrap">
+  <span class="eyebrow kicker" id="storyKicker">His story</span>
+  <h2 id="storyHead">Meet Emeka</h2>
+  <div class="story" id="storyBody"></div>
+  <div class="pullquote"><p id="quote">"When I grow up I want to build bridges, so no child has to stop going to school."</p></div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="blk"><div class="wrap">
+  <span class="eyebrow kicker">A little more about</span>
+  <h2 id="aboutHead">Emeka, in his own words</h2>
+  <div class="about" id="aboutGrid"></div>
+</div></section>
+
+<!-- SPONSORSHIP / COVERS -->
+<section class="blk" id="sponsor"><div class="wrap">
+  <span class="eyebrow kicker">The commitment</span>
+  <h2 id="coversHead">What sponsoring Emeka covers</h2>
+  <p style="color:var(--ink-soft);font-size:16.5px;max-width:620px;margin-top:6px" id="coversIntro">One gift covers the full, real cost of keeping Emeka in school for the year — nothing fragmented, nothing hidden.</p>
+  <div class="covers">
+    <div>
+      <div class="covers-list">
+        <div class="cov"><div class="ic">🎓</div><span>Tuition &amp; exam fees</span></div>
+        <div class="cov"><div class="ic">📚</div><span>Textbooks &amp; materials</span></div>
+        <div class="cov"><div class="ic">👕</div><span>Uniform &amp; shoes</span></div>
+        <div class="cov"><div class="ic">🍚</div><span>Daily school meal</span></div>
+        <div class="cov"><div class="ic">🚌</div><span>Safe transport</span></div>
+        <div class="cov"><div class="ic">🧭</div><span>Mentorship &amp; tutoring</span></div>
+      </div>
+    </div>
+    <div class="price-card">
+      <span class="eyebrow on-dark">Become a sponsor</span>
+      <div class="amt">$13<small> / month</small></div>
+      <p class="sub">or <b>$150 a year</b> — the full cost of one child's education</p>
+      <a class="btn btn-primary" id="sponsorBtn2" href="#">Sponsor Emeka</a>
+      <div class="trust-line">🔒 Every gift is tracked from your card to the classroom</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- WHAT YOU RECEIVE -->
+<section class="blk"><div class="wrap">
+  <span class="eyebrow kicker">Stay connected</span>
+  <h2>Your first year with <span id="receiveName">Emeka</span></h2>
+  <div class="receive">
+    <div class="rc"><div class="ic">📨</div><h4>A welcome letter</h4><p>Within weeks, a first note and photo from the child you've chosen.</p></div>
+    <div class="rc"><div class="ic">📊</div><h4>Termly report cards</h4><p>Real grades, attendance and teacher notes, every term.</p></div>
+    <div class="rc"><div class="ic">✍️</div><h4>Letters &amp; drawings</h4><p>Write back and forth through the year — many say this is the best part.</p></div>
+    <div class="rc"><div class="ic">🌱</div><h4>Milestone alerts</h4><p>Hear the moment an exam is passed or a grade is completed.</p></div>
+  </div>
+</div></section>
+
+<!-- OTHER CHILDREN -->
+<section class="blk"><div class="wrap">
+  <span class="eyebrow kicker">Not sure yet?</span>
+  <h2>Other children hoping for a sponsor</h2>
+  <div class="others" id="otherKids"></div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="final"><div class="wrap">
+  <h2 id="finalHead">Emeka is ready to meet you.</h2>
+  <p id="finalSub">It takes two minutes and about $13 a month to change the course of a child's life.</p>
+  <a class="btn btn-primary" id="finalBtn" href="#" style="font-size:16px;padding:16px 34px">Become Emeka's sponsor →</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-top">
+    <a class="brand" href="index.html">
+      <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2 21c4-9 9-13 13-13s9 4 13 13" stroke="#E9A23B" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="8" r="3.4" fill="#4E9E6E"/></svg>
+      HopeBridge
+    </a>
+    <div class="foot-links">
+      <a href="index.html#children">Meet the children</a>
+      <a href="index.html#how">How it works</a>
+      <a href="#">Impact &amp; reports</a>
+      <a href="#">Safeguarding policy</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2025 HopeBridge Education Foundation. Registered NGO.</span>
+    <div class="badges"><span>🔒 Secure payments</span><span>🛡️ Child-safe verified</span></div>
+  </div>
+</div></footer>
+
+<script>
+const DATA = {
+  amina:{name:"Amina",age:12,loc:"Kaduna",state:"Kaduna State",grade:"JSS 1",school:"Government Day Secondary School",dream:"Nurse",status:"part",funded:62,grad:"linear-gradient(140deg,#2F7150,#E9A23B)",ini:"A",pronoun:"her",subj:"Biology",loves:"Reading & caring for others",lang:"Hausa, English",home:"Lives with her grandmother and two younger brothers",
+    story:["Amina walks her younger brothers to school each morning before slipping into her own classroom, where she lights up during science lessons. When her father's income dried up last year, she was nearly withdrawn — the exam fees alone were more than the household could spare.","Today she's back in JSS 1 and dreaming of nursing college. A sponsor covers the fees and uniform that keep her enrolled, and the mentoring that keeps her ambitious. What she needs now is someone to believe she'll make it."],
+    quote:"\u201cI want to be the nurse who takes care of the mothers in my village.\u201d"},
+  emeka:{name:"Emeka",age:10,loc:"Enugu",state:"Enugu State",grade:"Primary 5",school:"Community Primary School, Enugu",dream:"Engineer",status:"need",funded:0,grad:"linear-gradient(140deg,#4E9E6E,#163A2B)",ini:"E",pronoun:"his",subj:"Mathematics",loves:"Building things from scrap",lang:"Igbo, English",home:"Lives with his mother, a market trader, and three siblings",
+    story:["Emeka is the boy who takes things apart to see how they work — radios, bicycle chains, the classroom's broken wall clock, which he proudly fixed. He sits at the front, hand always up, and tops his class in maths despite sharing one textbook between four pupils.","His mother sells vegetables and stretches every naira, but the new school year's fees and books are out of reach. Without a sponsor, a boy who dreams of building bridges may not finish primary school. He's waiting for someone to help him keep going."],
+    quote:"\u201cWhen I grow up I want to build bridges, so no child has to stop going to school.\u201d"},
+  chidi:{name:"Chidi",age:13,loc:"Abia",state:"Abia State",grade:"JSS 2",school:"Union Secondary School",dream:"Pilot",status:"part",funded:30,grad:"linear-gradient(140deg,#E9A23B,#2F7150)",ini:"C",pronoun:"his",subj:"Geography",loves:"Watching planes & maps",lang:"Igbo, English",home:"Lives with an uncle after losing both parents",
+    story:["Every plane that crosses the sky over Abia stops Chidi in his tracks. He keeps a hand-drawn map of the world folded in his pocket and can name capital cities most adults can't. After losing both parents, he moved in with an uncle whose small farm barely feeds the family.","He's clever and determined, but school fees compete with food on the table. A partial sponsorship has kept him in JSS 2 so far — completing it would give a grieving boy something steady to hold onto, and a shot at the sky he keeps looking up at."],
+    quote:"\u201cOne day I will fly the plane, not just watch it go.\u201d"},
+  halima:{name:"Halima",age:9,loc:"Sokoto",state:"Sokoto State",grade:"Primary 4",school:"Model Primary School, Sokoto",dream:"Teacher",status:"need",funded:0,grad:"linear-gradient(140deg,#2F7150,#C56B47)",ini:"H",pronoun:"her",subj:"English",loves:"Teaching her friends",lang:"Hausa, English",home:"Eldest of five in a farming household",
+    story:["Halima walks four kilometres each way to reach school, and she never complains — because once there, she gets to do what she loves most: help the younger pupils sound out their letters. Teachers already call her \u2018small madam.\u2019 In a region where more than half of girls her age are out of school, simply staying enrolled is an achievement.","As the eldest of five, the pressure to leave and help at home grows each year. A sponsorship would cover the fees and materials that keep her learning — and keep a future teacher from becoming another statistic."],
+    quote:"\u201cI want to open a school so girls in my village never have to walk far to learn.\u201d"},
+  tunde:{name:"Tunde",age:13,loc:"Oyo",state:"Oyo State",grade:"JSS 2",school:"Command Secondary School",dream:"Scientist",status:"full",funded:100,grad:"linear-gradient(140deg,#163A2B,#4E9E6E)",ini:"T",pronoun:"his",subj:"Basic Science",loves:"Football & science club",lang:"Yoruba, English",home:"Lives with both parents and a younger sister",
+    story:["Tunde captains the school football team and runs the science club — and somehow keeps his grades near the top of both. His sponsorship, secured last year, turned a promising but at-risk student into one of his school's proudest stories.","He's fully funded for this year thanks to a generous sponsor. We're sharing his story because it shows what sponsorship makes possible — and because his younger classmates are still waiting for the same chance."],
+    quote:"\u201cScience is just football for your brain \u2014 you keep trying until it works.\u201d"},
+  ngozi:{name:"Ngozi",age:11,loc:"Anambra",state:"Anambra State",grade:"Primary 6",school:"Central Primary School, Awka",dream:"Writer",status:"part",funded:45,grad:"linear-gradient(140deg,#C56B47,#2F7150)",ini:"N",pronoun:"her",subj:"English",loves:"Reading aloud & storytelling",lang:"Igbo, English",home:"Lives with her mother, a seamstress",
+    story:["Ngozi is the pupil the little ones crowd around at break, because she tells the best stories — spun from the tattered library books she reads twice over. Her teachers say her essays read years beyond her age.","Her mother sews to keep them afloat, but Primary 6 brings exam fees that threaten to end Ngozi's schooling right before secondary school — the very point where so many children drop out. A sponsor would help carry a natural storyteller across that gap."],
+    quote:"\u201cI write stories so the world feels bigger than my street.\u201d"},
+  ibrahim:{name:"Ibrahim",age:8,loc:"Kano",state:"Kano State",grade:"Primary 3",school:"Rijiyar Lemo Primary School",dream:"Artist",status:"need",funded:0,grad:"linear-gradient(140deg,#4E9E6E,#E9A23B)",ini:"I",pronoun:"his",subj:"Creative Arts",loves:"Drawing on anything he can find",lang:"Hausa, English",home:"Lives with his parents and grandmother",
+    story:["Give Ibrahim a pencil and a scrap of paper and he disappears into it — drawing the market, the mosque, his grandmother's hands. He's quiet in class until art begins, and then he's the loudest voice in the room.","His family's income can't stretch to cover school costs this year, and an eight-year-old's education hangs on it. A sponsorship would keep a curious, gifted child in the classroom where his talent has room to grow."],
+    quote:"\u201cI draw everything I see, so I never forget it.\u201d"},
+  blessing:{name:"Blessing",age:10,loc:"Rivers",state:"Rivers State",grade:"Primary 5",school:"Township Primary School, Port Harcourt",dream:"Doctor",status:"part",funded:15,grad:"linear-gradient(140deg,#2F7150,#4E9E6E)",ini:"B",pronoun:"her",subj:"Basic Science",loves:"Helping the school nurse",lang:"English",home:"Lives with her aunt and cousins",
+    story:["Blessing is the first to notice when a classmate is unwell, and she spends breaks shadowing the school's visiting nurse, asking a hundred questions. She says she wants to be the doctor her community doesn't have.","She's living with her aunt, whose household is already full, and only a fraction of her school costs are covered. A sponsorship would secure her place in Primary 5 and keep a compassionate, curious girl on the path she's set her heart on."],
+    quote:"\u201cI want to be the doctor who comes when nobody else will.\u201d"}
+};
+const STATUS = {need:{cls:"need",label:"Needs a sponsor"},part:{cls:"part",label:"Partially funded"},full:{cls:"full",label:"Fully sponsored"}};
+
+function get(id){return DATA[id]?id:"emeka";}
+const id = get(new URLSearchParams(location.search).get("child"));
+const c = DATA[id];
+const st = STATUS[c.status];
+
+document.title = "HopeBridge — Meet " + c.name;
+document.getElementById("ph").style.background = c.grad;
+document.getElementById("ini").textContent = c.ini;
+const chip = document.getElementById("statusChip");
+chip.textContent = st.label; chip.className = "chip " + st.cls;
+document.getElementById("fundPct").textContent = c.funded + "%";
+document.getElementById("fundBar").style.width = Math.max(3,c.funded) + "%";
+document.getElementById("fundNote").textContent =
+  c.status==="full" ? c.name+" is fully sponsored for 2025 — thank you to their sponsor!" :
+  c.status==="need" ? c.name+" still needs a sponsor for the 2025 school year." :
+  c.name+" is "+c.funded+"% funded — a sponsor would complete their year.";
+
+document.getElementById("kicker").textContent = "Meet the child";
+document.getElementById("pname").textContent = c.name + ", " + c.age;
+document.getElementById("psub").textContent = c.age + " years old · " + c.loc + " · " + c.grade;
+document.getElementById("fAge").textContent = c.age;
+document.getElementById("fGrade").textContent = c.grade;
+document.getElementById("fLoc").textContent = c.loc;
+document.getElementById("fDream").textContent = c.dream;
+document.getElementById("lead").textContent =
+  c.name + " attends " + c.school + " in " + c.state + ". " +
+  (c.status==="full" ? "Thanks to a sponsor, "+c.pronoun+" school year is fully covered." :
+   "Your sponsorship keeps "+c.pronoun+" in class and close to "+c.pronoun+" dream of becoming "+article(c.dream)+" "+c.dream.toLowerCase()+".");
+
+function article(w){return /^[aeiou]/i.test(w)?"an":"a";}
+
+// story
+document.getElementById("storyHead").textContent = "Meet " + c.name;
+document.getElementById("storyBody").innerHTML = c.story.map(p=>"<p>"+p+"</p>").join("");
+document.getElementById("quote").textContent = c.quote;
+
+// about
+document.getElementById("aboutHead").textContent = c.name + ", in " + c.pronoun + " own world";
+const about = [
+  ["Favourite subject", c.subj],
+  ["Wants to be", article(c.dream).replace(/^\w/,x=>x.toUpperCase())+" "+c.dream.toLowerCase()],
+  ["Loves", c.loves],
+  ["Languages", c.lang],
+  ["School", c.school],
+  ["At home", c.home]
+];
+document.getElementById("aboutGrid").innerHTML = about.map(a=>
+  '<div class="a"><div class="k">'+a[0]+'</div><div class="v">'+a[1]+'</div></div>').join("");
+
+// covers / cta text
+document.getElementById("coversHead").textContent = "What sponsoring " + c.name + " covers";
+document.getElementById("coversIntro").textContent =
+  "One gift covers the full, real cost of keeping " + c.name + " in school for the year — nothing fragmented, nothing hidden.";
+document.getElementById("receiveName").textContent = c.name;
+document.getElementById("finalHead").textContent = c.name + " is ready to meet you.";
+document.getElementById("finalBtn").textContent = "Become " + c.name + "'s sponsor →";
+document.getElementById("sponsorBtn").textContent = "Sponsor " + c.name + " →";
+document.getElementById("sponsorBtn2").textContent = "Sponsor " + c.name;
+
+// if fully sponsored, soften the asks
+if(c.status==="full"){
+  ["sponsorBtn","sponsorBtn2","finalBtn","navSponsor"].forEach(function(bid){
+    const el=document.getElementById(bid); if(!el) return;
+    el.textContent = "Sponsor another child →";
+    el.setAttribute("href","index.html#children");
+  });
+  document.getElementById("finalSub").textContent = c.name+" is already sponsored — but other children are still waiting for someone like you.";
+}
+
+// other children (exclude current + fully sponsored where possible)
+const others = Object.keys(DATA).filter(k=>k!==id && DATA[k].status!=="full").slice(0,3);
+document.getElementById("otherKids").innerHTML = others.map(function(k){
+  const o=DATA[k], os=STATUS[o.status];
+  return '<a class="okid" href="profile.html?child='+k+'">'+
+    '<div class="op" style="background:'+o.grad+'"><span class="chip '+os.cls+'">'+os.label+'</span><span class="ini">'+o.ini+'</span></div>'+
+    '<div class="ob"><div class="nm">'+o.name+', '+o.age+'</div><div class="mt">'+o.loc+' · '+o.grade+'</div>'+
+    '<div class="dr">Dreams of becoming '+article(o.dream)+' '+o.dream.toLowerCase()+'.</div></div></a>';
+}).join("");
+</script>
+</body>
+</html>

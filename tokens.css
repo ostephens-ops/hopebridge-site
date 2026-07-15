@@ -1,0 +1,35 @@
+/* HopeBridge design tokens — single source of truth for colour, type, shape.
+   Both index.html and profile.html use these variables inline; this file mirrors
+   them so a design-system importer (Claude Design, etc.) can extract cleanly. */
+:root{
+  /* greens */
+  --pine:#163A2B;      /* dominant dark */
+  --pine-2:#0F2C20;    /* deepest */
+  --canopy:#2F7150;    /* mid */
+  --leaf:#4E9E6E;      /* bright */
+  /* accents */
+  --sun:#E9A23B;       /* primary accent + CTAs */
+  --sun-deep:#D98A29;  /* CTA hover / gradient end */
+  --clay:#C56B47;      /* rare warm accent */
+  /* neutrals */
+  --paper:#F8FAF5;     /* page bg (green-tinted white) */
+  --card:#FFFFFF;
+  --sage:#DCE7D5;      /* progress track */
+  --sage-2:#EAF1E4;    /* section tints */
+  --ink:#1B271F;       /* text */
+  --ink-soft:#5C6D5E;  /* muted text */
+  --line:#E2E9DC;      /* light borders */
+  --line-dk:#2C4E3D;   /* dark borders */
+  /* status */
+  --status-need-bg:#FBE5CB; --status-need-fg:#9A6410;
+  --status-part-bg:#DDEBDD; --status-part-fg:#256143;
+  --status-full-bg:#E6E9E4; --status-full-fg:#5C6D5E;
+  /* shape */
+  --r:20px; --r-lg:24px;
+  --shadow:0 18px 40px -22px rgba(16,44,32,.45);
+  --shadow-sm:0 8px 22px -14px rgba(16,44,32,.4);
+  --maxw:1180px; --gutter:28px;
+  /* type */
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Mulish",system-ui,-apple-system,sans-serif;
+}
